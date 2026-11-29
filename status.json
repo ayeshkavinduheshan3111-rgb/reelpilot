@@ -2,12 +2,20 @@
   "pages": {
     "page_1": {
       "name": "Project: අතරමං",
-      "queue_count": 1,
-      "last_slot": "",
-      "last_run": "",
-      "last_error": "<HttpError 403 when requesting https://www.googleapis.com/drive/v3/files/1bLz3BnzXbxLt7vOEDJLCquBnx9sS9thHK8t9xks2Gu0?alt=media returned \"Only files with binary content can be downloaded. Use Export with Docs Editors files.\". Details: \"[{'message': 'Only files with binary content can be downloaded. Use Export with Docs Editors files.', 'domain': 'global', 'reason': 'fileNotDownloadable', 'location': 'alt', 'locationType': 'parameter'}]\">",
-      "history": []
+      "queue_count": 0,
+      "last_slot": "manual_1795960524",
+      "last_run": "2026-11-29 19:25",
+      "last_error": "",
+      "history": [
+        {
+          "file": "gta6_tank_vs_6star_cops.mp4",
+          "type": "Reel",
+          "caption": "6 star cops in gta 6 are actually built different lol even a tank barely lasts. ",
+          "time": "2026-11-29 19:25",
+          "url": "https://www.facebook.com/reel/1137492579258277"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-29 12:41 UTC"
+  "updated_at": "2026-11-29 13:55 UTC"
 }
