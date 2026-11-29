@@ -5,7 +5,7 @@
       "queue_count": 0,
       "last_slot": "manual_1795960524",
       "last_run": "2026-11-29 19:25",
-      "last_error": "",
+      "last_error": "No media files in To_Post folder.",
       "history": [
         {
           "file": "gta6_tank_vs_6star_cops.mp4",
@@ -17,5 +17,5 @@
       ]
     }
   },
-  "updated_at": "2026-11-29 13:55 UTC"
+  "updated_at": "2026-11-29 14:56 UTC"
 }
