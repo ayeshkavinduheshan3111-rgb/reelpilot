@@ -5,9 +5,9 @@
       "queue_count": 1,
       "last_slot": "",
       "last_run": "",
-      "last_error": "Missing secret: FB_TOKEN_PAGE_1",
+      "last_error": "<HttpError 403 when requesting https://www.googleapis.com/drive/v3/files/1bLz3BnzXbxLt7vOEDJLCquBnx9sS9thHK8t9xks2Gu0?alt=media returned \"Only files with binary content can be downloaded. Use Export with Docs Editors files.\". Details: \"[{'message': 'Only files with binary content can be downloaded. Use Export with Docs Editors files.', 'domain': 'global', 'reason': 'fileNotDownloadable', 'location': 'alt', 'locationType': 'parameter'}]\">",
       "history": []
     }
   },
-  "updated_at": "2026-11-29 12:32 UTC"
+  "updated_at": "2026-11-29 12:41 UTC"
 }
