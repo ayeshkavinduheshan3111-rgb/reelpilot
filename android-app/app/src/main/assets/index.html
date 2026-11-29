@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ReelPilot</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --glass: rgba(17, 25, 46, 0.72);
+      --glass-border: rgba(56, 189, 248, 0.22);
+      --cyan: #38bdf8;
+      --blue: #2563eb;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.22), transparent 45%),
+                  radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.16), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      padding-bottom: 40px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #04101f;
+      font-size: 16px;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .brand h1 { font-size: 19px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand p { font-size: 11px; color: var(--muted); }
+    .icon-btn {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+    }
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    input {
+      width: 100%;
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input:focus { border-color: var(--cyan); }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #04101f;
+    }
+    .btn-action {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--cyan);
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 13px;
+    }
+    .page-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .page-title { font-size: 16px; font-weight: 700; }
+    .pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-ok { background: rgba(34, 197, 94, 0.16); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .pill-err { background: rgba(239, 68, 68, 0.16); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .pill-idle { background: rgba(148, 163, 184, 0.16); color: var(--muted); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .stat-box {
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .stat-box span { display: block; font-size: 11px; color: var(--muted); }
+    .stat-box strong { font-size: 15px; margin-top: 2px; display: block; }
+    .err-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      font-size: 12px;
+      word-break: break-word;
+    }
+    .hist-item {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 13px;
+    }
+    .hist-item:last-child { border-bottom: none; }
+    .hist-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .hidden { display: none; }
+    .msg { font-size: 12px; color: var(--cyan); margin-top: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="brand-badge">RP</div>
+      <div>
+        <h1>ReelPilot</h1>
+        <p id="syncLabel">Not connected</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="icon-btn" onclick="refreshAll()">Sync</button>
+      <button class="icon-btn" onclick="toggleSetup()">Setup</button>
+    </div>
+  </div>
+
+  <div id="setupCard" class="card">
+    <h3 style="margin-bottom:12px;font-size:15px;">GitHub Connection</h3>
+    <label>GitHub Username (Owner)</label>
+    <input id="ownerInput" placeholder="e.g. ayeshkavinduheshan3111-rgb" />
+    <label>Repository Name</label>
+    <input id="repoInput" value="reelpilot" />
+    <label>Personal Access Token (classic: repo + workflow)</label>
+    <input id="tokenInput" type="password" placeholder="ghp_..." />
+    <button class="btn btn-primary" onclick="saveConfig()">Connect & Save</button>
+    <div id="setupMsg" class="msg"></div>
+  </div>
+
+  <div id="dashboard"></div>
+
+  <script>
+    const STORAGE_KEY = "reelpilot_cfg_v1";
+
+    function loadCfg() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+
+    function saveConfig() {
+      const owner = document.getElementById("ownerInput").value.trim();
+      const repo = document.getElementById("repoInput").value.trim();
+      const token = document.getElementById("tokenInput").value.trim();
+      if (!owner || !repo || !token) {
+        document.getElementById("setupMsg").textContent = "Fill all 3 fields.";
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ owner, repo, token }));
+      document.getElementById("setupCard").classList.add("hidden");
+      refreshAll();
+    }
+
+    function toggleSetup() {
+      document.getElementById("setupCard").classList.toggle("hidden");
+    }
+
+    function b64DecodeUtf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    async function fetchStatusJson(cfg) {
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/status.json?ref=main&t=${Date.now()}`;
+      const res = await fetch(url, {
+        headers: {
+          "Authorization": `Bearer ${cfg.token}`,
+          "Accept": "application/vnd.github+json"
+        }
+      });
+      if (!res.ok) throw new Error(`GitHub status fetch failed (${res.status})`);
+      const data = await res.json();
+      return JSON.parse(b64DecodeUtf8(data.content));
+    }
+
+    async function triggerPagePost(pageId) {
+      const cfg = loadCfg();
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/workflows/autopost.yml/dispatches`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${cfg.token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ ref: "main", inputs: { page_id: pageId } })
+      });
+      if (res.status === 204 || res.ok) {
+        alert(`Triggered workflow for ${pageId}! Wait ~30-60s then tap Sync.`);
+      } else {
+        alert(`Trigger failed (${res.status}). Check token 'workflow' scope.`);
+      }
+    }
+
+    function renderDashboard(data) {
+      const dash = document.getElementById("dashboard");
+      const pages = data.pages || {};
+      const keys = Object.keys(pages);
+      document.getElementById("syncLabel").textContent = `Updated: ${data.updated_at || "now"}`;
+
+      if (!keys.length) {
+        dash.innerHTML = `<div class="card"><p style="color:var(--muted);font-size:13px;">No page status found yet in status.json.</p></div>`;
+        return;
+      }
+
+      dash.innerHTML = keys.map(pid => {
+        const p = pages[pid];
+        const hasErr = p.last_error && p.last_error.trim().length > 0;
+        const pillClass = hasErr ? "pill-err" : (p.last_run ? "pill-ok" : "pill-idle");
+        const pillText = hasErr ? "Error" : (p.last_run ? "Active" : "Ready");
+        const histHtml = (p.history || []).slice(0, 5).map(h => `
+          <div class="hist-item">
+            <div><strong>[${h.type}]</strong> ${h.file}</div>
+            <div class="hist-meta">${h.time} • <a href="${h.url}" target="_blank" style="color:var(--cyan);">Open Post</a></div>
+          </div>
+        `).join("") || `<div class="hist-meta">No posts published yet.</div>`;
+
+        return `
+          <div class="card">
+            <div class="page-top">
+              <div class="page-title">${p.name || pid}</div>
+              <span class="pill ${pillClass}">${pillText}</span>
+            </div>
+            <div class="stats">
+              <div class="stat-box"><span>Queue (To Post)</span><strong>${p.queue_count ?? 0}</strong></div>
+              <div class="stat-box"><span>Last Run</span><strong>${p.last_run || "-"}</strong></div>
+            </div>
+            ${hasErr ? `<div class="err-box">${p.last_error}</div>` : ""}
+            <button class="btn btn-action" onclick="triggerPagePost('${pid}')">Post Now (${pid})</button>
+            <div style="margin-top:14px;">
+              <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Recent Posts</div>
+              ${histHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function refreshAll() {
+      const cfg = loadCfg();
+      if (!cfg.owner || !cfg.repo || !cfg.token) return;
+      try {
+        const data = await fetchStatusJson(cfg);
+        document.getElementById("setupCard").classList.add("hidden");
+        renderDashboard(data);
+      } catch (e) {
+        document.getElementById("dashboard").innerHTML = `<div class="card"><div class="err-box">${e.message}</div></div>`;
+      }
+    }
+
+    (function init() {
+      const cfg = loadCfg();
+      if (cfg.owner) document.getElementById("ownerInput").value = cfg.owner;
+      if (cfg.repo) document.getElementById("repoInput").value = cfg.repo;
+      if (cfg.token) document.getElementById("tokenInput").value = cfg.token;
+      if (cfg.owner && cfg.repo && cfg.token) refreshAll();
+    })();
+  </script>
+</body>
+</html>
