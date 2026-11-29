@@ -1,0 +1,44 @@
+name: FB Multi-Page Auto Poster
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      page_id:
+        description: 'Force post for a specific Page ID (optional)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  run-poster:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Auto Poster
+        env:
+          GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
+          FB_TOKEN_PAGE_1: ${{ secrets.FB_TOKEN_PAGE_1 }}
+          FORCE_PAGE_ID: ${{ github.event.inputs.page_id }}
+        run: python main.py
+
+      - name: Commit Updated Status
+        run: |
+          git config user.name "AutoPoster Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add status.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Update publish status"
+          git push
