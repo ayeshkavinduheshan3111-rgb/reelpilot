@@ -1,0 +1,15 @@
+{
+  "pages": [
+    {
+      "id": "page_1",
+      "name": "Project: අතරමං",
+      "fb_page_id": "1263247023534521",
+      "token_secret_name": "FB_TOKEN_PAGE_1",
+      "to_post_folder_id": "1_qWfHS8r1rBXZ8dGVXzcjio9zZ1Ekw_n",
+      "posted_folder_id": "18UrKNtFjvAQpU2lvv_trm7J1ketNENJe",
+      "timezone": "Asia/Colombo",
+      "schedule_times": ["09:00", "18:30"],
+      "enabled": true
+    }
+  ]
+}
