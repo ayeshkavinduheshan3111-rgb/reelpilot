@@ -32,6 +32,10 @@ jobs:
         env:
           GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
           FB_TOKEN_PAGE_1: ${{ secrets.FB_TOKEN_PAGE_1 }}
+          FB_TOKEN_PAGE_2: ${{ secrets.FB_TOKEN_PAGE_2 }}
+          FB_TOKEN_PAGE_3: ${{ secrets.FB_TOKEN_PAGE_3 }}
+          FB_TOKEN_PAGE_4: ${{ secrets.FB_TOKEN_PAGE_4 }}
+          FB_TOKEN_PAGE_5: ${{ secrets.FB_TOKEN_PAGE_5 }}
           FORCE_PAGE_ID: ${{ github.event.inputs.page_id }}
         run: python main.py
 
