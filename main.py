@@ -4,7 +4,7 @@ import json
 import time
 import pytz
 import requests
-from datetime import datetime
+from datetime import datetime, timezone
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload
@@ -55,15 +55,18 @@ def parse_txt_metadata(txt_path):
             if upper.startswith("CAPTION:"):
                 section = "caption"
                 rem = stripped[8:].strip()
-                if rem: caption.append(rem)
+                if rem:
+                    caption.append(rem)
             elif upper.startswith("HASHTAGS:"):
                 section = "hashtags"
                 rem = stripped[9:].strip()
-                if rem: hashtags.append(rem)
+                if rem:
+                    hashtags.append(rem)
             elif upper.startswith("KEYWORDS:"):
                 section = "keywords"
                 rem = stripped[9:].strip()
-                if rem: keywords.append(rem)
+                if rem:
+                    keywords.append(rem)
             else:
                 if section == "caption":
                     caption.append(line.rstrip())
@@ -84,14 +87,12 @@ def post_first_comment(object_id, comment_text, access_token):
 def publish_reel(page_id, access_token, video_path, caption, hashtags):
     base_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{page_id}/video_reels"
 
-    # Step 1: Start Upload
     r1 = requests.post(base_url, data={"upload_phase": "start", "access_token": access_token}).json()
     if "video_id" not in r1:
         raise Exception(f"Reel start failed: {r1}")
     video_id = r1["video_id"]
     upload_url = r1["upload_url"]
 
-    # Step 2: Upload Binary
     file_size = os.path.getsize(video_path)
     headers = {
         "Authorization": f"OAuth {access_token}",
@@ -103,7 +104,6 @@ def publish_reel(page_id, access_token, video_path, caption, hashtags):
     if not r2.get("success"):
         raise Exception(f"Reel upload failed: {r2}")
 
-    # Step 3: Finish & Publish
     r3 = requests.post(base_url, data={
         "upload_phase": "finish",
         "video_id": video_id,
@@ -138,6 +138,9 @@ def is_time_due(schedule_times, tz_name, last_slot):
     current_minutes = now.hour * 60 + now.minute
 
     for t in schedule_times:
+        t = t.strip()
+        if ":" not in t:
+            continue
         h, m = map(int, t.split(":"))
         sched_minutes = h * 60 + m
         slot_key = f"{today_str}_{t}"
@@ -158,7 +161,7 @@ def main():
     force_page_id = os.environ.get("FORCE_PAGE_ID", "").strip()
     drive = get_drive_service()
 
-    for page in config["pages"]:
+    for page in config.get("pages", []):
         pid = page["id"]
         if pid not in status["pages"]:
             status["pages"][pid] = {
@@ -172,17 +175,28 @@ def main():
 
         p_status = status["pages"][pid]
         p_status["name"] = page["name"]
+        p_status["enabled"] = page.get("enabled", True)
+        p_status["schedule_times"] = page.get("schedule_times", [])
+        p_status["timezone"] = page.get("timezone", "Asia/Colombo")
 
-        files = list_folder_files(drive, page["to_post_folder_id"])
-        media_files = [f for f in files if f["name"].lower().endswith(VIDEO_EXTS + IMAGE_EXTS)]
-        txt_map = {os.path.splitext(f["name"])[0]: f for f in files if f["name"].lower().endswith(".txt")}
-        p_status["queue_count"] = len(media_files)
+        try:
+            files = list_folder_files(drive, page["to_post_folder_id"])
+            media_files = [f for f in files if f["name"].lower().endswith(VIDEO_EXTS + IMAGE_EXTS)]
+            txt_map = {os.path.splitext(f["name"])[0]: f for f in files if f["name"].lower().endswith(".txt")}
+            p_status["queue_count"] = len(media_files)
+        except Exception as e:
+            p_status["last_error"] = f"Drive read error: {str(e)}"
+            continue
 
         is_forced = (force_page_id == pid)
         if not is_forced:
             if not page.get("enabled", True):
                 continue
-            due, slot_key = is_time_due(page["schedule_times"], page["timezone"], p_status.get("last_slot", ""))
+            due, slot_key = is_time_due(
+                page.get("schedule_times", []),
+                page.get("timezone", "Asia/Colombo"),
+                p_status.get("last_slot", "")
+            )
             if not due:
                 continue
         else:
@@ -223,7 +237,7 @@ def main():
             if target_txt:
                 move_file(drive, target_txt["id"], page["to_post_folder_id"], page["posted_folder_id"])
 
-            now_iso = datetime.now(pytz.timezone(page["timezone"])).strftime("%Y-%m-%d %H:%M")
+            now_iso = datetime.now(pytz.timezone(page.get("timezone", "Asia/Colombo"))).strftime("%Y-%m-%d %H:%M")
             p_status["last_slot"] = slot_key
             p_status["last_run"] = now_iso
             p_status["last_error"] = ""
@@ -240,7 +254,7 @@ def main():
         except Exception as e:
             p_status["last_error"] = str(e)
 
-    status["updated_at"] = datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+    status["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     with open("status.json", "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
 
