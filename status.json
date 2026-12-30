@@ -2,11 +2,18 @@
   "pages": {
     "page_1": {
       "name": "Project: අතරමං",
-      "queue_count": 2,
-      "last_slot": "manual_1796073992",
-      "last_run": "2026-12-01 02:56",
-      "last_error": "No media files in To_Post folder.",
+      "queue_count": 1,
+      "last_slot": "2026-12-30_18:30",
+      "last_run": "2026-12-30 18:33",
+      "last_error": "",
       "history": [
+        {
+          "file": "gta6_lighthouse_2002_vs_2026.mp4",
+          "type": "Reel",
+          "caption": "24 years between these two lighthouses and it still gives me chills 😭 which era ",
+          "time": "2026-12-30 18:33",
+          "url": "https://www.facebook.com/reel/1839625440604031"
+        },
         {
           "file": "top3_insane_game_physics.mp4",
           "type": "Reel",
@@ -37,5 +44,5 @@
       "timezone": "Asia/Colombo"
     }
   },
-  "updated_at": "2026-12-30 05:15 UTC"
+  "updated_at": "2026-12-30 13:03 UTC"
 }
